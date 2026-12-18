@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.rcg
+*.png
+*.jpg
+*.log
+*.bak*
+*.ts.orig
+tour/
+results.jsonl

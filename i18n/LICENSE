@@ -1,0 +1,13 @@
+本目录的许可分成两类：
+
+1. GPL-3.0（衍生作品）
+   - rcssmonitor_zh_CN.ts
+   - rcssmonitor_zh_CN.qm
+   - main.cpp.zh.patch
+   以上文件是 rcssmonitor 19.0.1（上游：https://github.com/rcsoccersim/rcssmonitor ，
+   原版 COPYING 为 GNU GPL v3）的衍生作品，按 GPL-3.0 发布。
+   GPL-3.0 全文见同目录的 COPYING 文件。
+
+2. MIT（作者原创）
+   - apply_ts.py、dump_ts.py、build_qm.sh、install.sh
+   以及本仓库其余目录（tools/ 等）下的文件按仓库根目录 LICENSE（MIT）发布。

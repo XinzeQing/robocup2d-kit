@@ -1,0 +1,32 @@
+--- src/main.cpp.zhbak	2024-04-27 14:49:18.000000000 +0800
++++ src/main.cpp	2026-11-21 12:38:19.221161375 +0800
+@@ -36,6 +36,7 @@
+ 
+ #include <QApplication>
+ #include <QLocale>
++#include <QTranslator>
+ 
+ #include "main_window.h"
+ #include "options.h"
+@@ -55,6 +56,21 @@
+     QApplication::setApplicationName( PACKAGE_NAME );
+     QApplication::setApplicationVersion( VERSION );
+ 
++    // Chinese UI translation (zh_CN).  The translator objects live until
++    // main() returns so the translation table stays valid for the whole run.
++    QTranslator qt_zh;          // Qt's own widget texts (dialog buttons, ...)
++    if ( qt_zh.load( QStringLiteral( "qtbase_zh_CN" ),
++                     QStringLiteral( "/usr/share/qt5/translations" ) ) )
++    {
++        app.installTranslator( &qt_zh );
++    }
++    QTranslator app_zh;         // rcssmonitor's own texts
++    if ( app_zh.load( QStringLiteral( "/usr/local/share/rcssmonitor/rcssmonitor_zh_CN.qm" ) )
++         || app_zh.load( QStringLiteral( "rcssmonitor_zh_CN.qm" ) ) )
++    {
++        app.installTranslator( &app_zh );
++    }
++
+     std::locale::global( std::locale::classic() );
+ 
+     if ( ! Options::instance().parseCmdLine( argc, argv ) )
